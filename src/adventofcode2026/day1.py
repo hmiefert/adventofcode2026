@@ -14,8 +14,8 @@ def sort_descending(sort_input: dict[int, int]) -> list[tuple[int, int]]:
     ids = sorted(sort_input.items(), key=lambda x: x[1], reverse=True)
     return ids
 
-def main(main_input: list[str]):
-    ids = count_ids(main_input)
+def main(main_input: str):
+    ids = count_ids(main_input.splitlines())
     ids = sort_descending(ids)
 
     part_one = ids[:3][0][0] * ids[:3][1][0] * ids[:3][2][0]

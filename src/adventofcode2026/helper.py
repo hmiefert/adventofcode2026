@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def get_input(day: int = -1) -> list[str]:
+def get_input(day: int = -1) -> str:
     if day == -1:
         raise ValueError("Day must be specified")
 
@@ -23,7 +23,7 @@ def get_input(day: int = -1) -> list[str]:
         _download_input(f"https://adventofcode.com/2026/day/{day}/input", input_file)
 
     with open(input_file, "r") as file:
-        return file.read().splitlines()
+        return file.read()
 
 def _download_input(url: str, input_file: Path) -> None:
     cookie = os.getenv("SESSION_COOKIE")
